@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 const ThemeContext = createContext({
   resolvedTheme: 'light',
   setTheme: () => {},
+  toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }) {
@@ -27,8 +28,18 @@ export function ThemeProvider({ children }) {
     document.documentElement.classList.toggle('dark', next === 'dark');
   }, []);
 
+  const toggleTheme = useCallback(() => {
+    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+  }, [resolvedTheme, setTheme]);
+
   return (
-    <ThemeContext.Provider value={{ resolvedTheme: mounted ? resolvedTheme : 'light', setTheme }}>
+    <ThemeContext.Provider
+      value={{
+        resolvedTheme: mounted ? resolvedTheme : 'light',
+        setTheme,
+        toggleTheme,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
